@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment rentals | Group 4</title>
+  <script src="app.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #24352e;
+      background: #f5f6ef;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      width: min(60rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: clamp(2rem, 8vw, 6rem) 0 3rem;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #ccd6cc;
+      margin-bottom: 2rem;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    header p, .intro {
+      margin-top: 0.75rem;
+      color: #46574f;
+      line-height: 1.5;
+    }
+
+    .panel, .equipment-card {
+      padding: 1.5rem;
+      border: 1px solid #ccd6cc;
+      border-radius: 0.75rem;
+      background: #fff;
+    }
+
+    .panel {
+      max-width: 26rem;
+    }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input, button {
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.375rem;
+      font: inherit;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #75867a;
+    }
+
+    button {
+      width: fit-content;
+      border: 1px solid transparent;
+      color: #fff;
+      background: #194735;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #276048;
+    }
+
+    :focus-visible {
+      outline: 2px solid #194735;
+      outline-offset: 3px;
+    }
+
+    .equipment-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: 1rem;
+      padding: 0;
+      margin: 1.25rem 0 0;
+      list-style: none;
+    }
+
+    .equipment-card {
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Equipment rentals</h1>
+      <p>Peer-to-peer rental demo for Group 4</p>
+    </header>
+
+    <section id="sign-in" class="panel" aria-labelledby="sign-in-heading">
+      <h2 id="sign-in-heading">Demo sign-in</h2>
+      <p class="intro">Enter a display name to browse the sample equipment.</p>
+      <form id="sign-in-form">
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="displayName" autocomplete="nickname"
+               required pattern=".*\S.*" title="Enter at least one non-space character.">
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="equipment" aria-labelledby="equipment-heading" hidden>
+      <h2 id="equipment-heading" tabindex="-1">Available equipment</h2>
+      <p id="welcome-message" class="intro"></p>
+      <ul class="equipment-list" role="list">
+        <li class="equipment-card">
+          <h3>Cordless drill</h3>
+          <p>250 ETB / day</p>
+          <button type="button" data-item-id="drill" data-item-name="Cordless drill">
+            Request rental
+          </button>
+        </li>
+        <li class="equipment-card">
+          <h3>Portable projector</h3>
+          <p>700 ETB / day</p>
+          <button type="button" data-item-id="projector" data-item-name="Portable projector">
+            Request rental
+          </button>
+        </li>
+        <li class="equipment-card">
+          <h3>Bluetooth speaker</h3>
+          <p>350 ETB / day</p>
+          <button type="button" data-item-id="speaker" data-item-name="Bluetooth speaker">
+            Request rental
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
