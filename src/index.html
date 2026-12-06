@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Equipment rentals | Group 4</title>
   <script src="app.js" defer></script>
+  <script src="booking.js" defer></script>
   <style>
     :root {
       color-scheme: light;
@@ -110,6 +111,19 @@
       gap: 0.75rem;
       align-content: start;
     }
+
+    .message {
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .message.error {
+      color: #a4232b;
+    }
+
+    .message.success {
+      color: #194735;
+    }
   </style>
 </head>
 <body>
@@ -156,6 +170,21 @@
           </button>
         </li>
       </ul>
+    </section>
+
+    <section id="booking" class="panel" aria-labelledby="booking-heading" hidden>
+      <h2 id="booking-heading" tabindex="-1">Request a rental</h2>
+      <p class="intro">Item: <strong id="booking-item-name"></strong></p>
+      <form id="booking-form">
+        <label for="start-date">Start date</label>
+        <input type="date" id="start-date" name="startDate">
+
+        <label for="end-date">End date</label>
+        <input type="date" id="end-date" name="endDate">
+
+        <button type="submit">Send booking request</button>
+      </form>
+      <p id="booking-message" class="message" role="status" aria-live="polite"></p>
     </section>
   </main>
 </body>
